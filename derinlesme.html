@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Derinleşme - Inner Flow</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* DERİNLEŞME SAYFASI CSS */
+
+    .derinlesme-navbar{
+      position: relative;
+      background-color: rgba(217, 208, 201, 0.85);
+    }
+
+    .logo a{
+      text-decoration: none;
+      color: #2d2d2d;
+    }
+
+    .derinlesme-hero{
+      padding: 80px 70px 35px;
+      text-align: center;
+      background-color: #d9d0c9;
+    }
+
+    .derinlesme-hero h1{
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 85px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2d2d2d;
+    }
+
+    .derinlesme-hero p{
+      font-size: 17px;
+      color: #555;
+    }
+
+    .video-section{
+      padding: 40px 70px 110px;
+      background-color: #d9d0c9;
+    }
+
+    .video-grid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .video-card{
+      background-color: rgba(255, 255, 255, 0.28);
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      transition: 0.3s;
+    }
+
+    .video-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .custom-video{
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-video img{
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .custom-video button{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: none;
+
+      background-color: rgba(255,255,255,0.85);
+      color: #2d2d2d;
+      font-size: 25px;
+
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .custom-video button:hover{
+      transform: translate(-50%, -50%) scale(1.08);
+      background-color: white;
+    }
+
+    .video-card h3{
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+      color: #2d2d2d;
+    }
+
+    .video-card p{
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* VIDEO POPUP */
+
+    .video-popup{
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.85);
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+
+      z-index: 9999;
+    }
+
+    .video-popup iframe{
+      width: 80%;
+      height: 80vh;
+      border: none;
+      border-radius: 14px;
+    }
+
+    .close-video{
+      position: absolute;
+      top: 30px;
+      right: 40px;
+
+      font-size: 40px;
+      color: white;
+
+      cursor: pointer;
+    }
+
+    @media(max-width: 800px){
+
+      .video-grid{
+        grid-template-columns: 1fr;
+      }
+
+      .derinlesme-hero{
+        padding: 70px 30px 30px;
+      }
+
+      .derinlesme-hero h1{
+        font-size: 60px;
+      }
+
+      .video-section{
+        padding: 30px 25px 80px;
+      }
+
+      .custom-video img{
+        height: 220px;
+      }
+
+      .video-popup iframe{
+        width: 90%;
+        height: 55vh;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+
+    <nav class="navbar derinlesme-navbar">
+
+      <div class="logo">
+        <a href="index.html">INNER FLOW</a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="yoga.html">yoga</a></li>
+        <li><a href="derinlesme.html">derinleşme</a></li>
+        <li><a href="pozcalismalari.html">poz çalışmaları</a></li>
+        <li><a href="meditasyon.html">meditasyon</a></li>
+        <li><a href="index.html#programs">programlar</a></li>
+      </ul>
+
+      <div class="nav-auth">
+        <a href="login.html" class="nav-login">Giriş Yap</a>
+        <a href="register.html" class="nav-register">Kayıt Ol</a>
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- SAYFA BAŞLIĞI -->
+
+  <section class="derinlesme-hero">
+
+    <h1>Derinleşme</h1>
+
+    <p>Bedeni yavaşça aç, pozların içinde daha derine in.</p>
+
+  </section>
+
+
+  <!-- VİDEOLAR -->
+
+  <section class="video-section">
+
+    <div class="video-grid">
+
+      <!-- 1 -->
+
+      <div class="video-card">
+
+        <div class="custom-video">
+
+          <img src="images/derinlesme1.jpeg" alt="Yoga">
+
+          <button onclick="openVideo('https://www.youtube.com/embed/9Zw4dFTVJQU')">
+            ▶
+          </button>
+
+        </div>
+
+        <h3>Geriye Bükülmelerde Derinleşme</h3>
+
+        <p>Kalp açıcı pozlarda esneklik ve kontrollü derinleşme pratiği.</p>
+
+      </div>
+
+
+      <!-- 2 -->
+
+      <div class="video-card">
+
+       <div class="custom-video">
+
+          <img src="images/derinlesme2.jpeg" alt="Yoga">
+
+          <button onclick="openVideo('https://www.youtube.com/embed/RvHZGD-azlM')">
+            ▶
+          </button>
+
+        </div>
+
+        <h3>Öne Bükülmelerde Derinleşme</h3>
+
+        <p>Hamstringleri uzatmaya ve bedeni gevşetmeye yardımcı akış.</p>
+
+      </div>
+
+
+      <!-- 3 -->
+
+      <div class="video-card">
+
+        <div class="custom-video">
+
+          <img src="images/derinlesme3.jpeg" alt="Yoga">
+
+          <button onclick="openVideo('https://www.youtube.com/embed/lb7h5zbSLvU')">
+            ▶
+          </button>
+
+        </div>
+
+        <h3>Bloklarla Derinleşme</h3>
+
+        <p>Yoga bloklarıyla desteklenmiş güvenli ve kontrollü esneme çalışmaları.</p>
+
+      </div>
+
+
+      <!-- 4 -->
+
+      <div class="video-card">
+
+        <div class="custom-video">
+
+          <img src="images/derinlesme4.jpeg" alt="Yoga">
+
+          <button onclick="openVideo('https://www.youtube.com/embed/-wEq2zcbFdQ')">
+            ▶
+          </button>
+
+        </div>
+
+        <h3>Temel Pozlarda Derinleşme</h3>
+
+        <p>Temel yoga duruşlarını hizalama ve nefesle güçlendirme pratiği.</p>
+
+      </div>
+
+
+      <!-- 5 -->
+
+      <div class="video-card">
+
+        <div class="custom-video">
+
+          <img src="images/derinlesme5.png" alt="Yoga">
+
+          <button onclick="openVideo('https://www.youtube.com/embed/8i6RstD_OrU')">
+            ▶
+          </button>
+
+        </div>
+
+        <h3>Bacak Esnekliğinde Derinleşme</h3>
+
+        <p>Bacak kaslarını açmaya ve esnekliği artırmaya yönelik çalışma.</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- POPUP VIDEO -->
+
+  <div class="video-popup" id="videoPopup">
+
+    <span class="close-video" onclick="closeVideo()">
+      ✕
+    </span>
+
+    <iframe
+      id="popupVideo"
+      allow="autoplay"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+
+  <script>
+
+    function openVideo(videoSrc){
+
+      const popup = document.getElementById("videoPopup");
+      const popupVideo = document.getElementById("popupVideo");
+
+      popup.style.display = "flex";
+
+      popupVideo.src = videoSrc + "?autoplay=1";
+    }
+
+    function closeVideo(){
+
+      const popup = document.getElementById("videoPopup");
+      const popupVideo = document.getElementById("popupVideo");
+
+      popup.style.display = "none";
+
+      popupVideo.src = "";
+    }
+
+  </script>
+
+</body>
+
+</html>

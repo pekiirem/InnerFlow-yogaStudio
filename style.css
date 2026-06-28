@@ -1,0 +1,825 @@
+/* GENEL */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body{
+    background-color: #d9d0c9;
+    font-family: 'Poppins', sans-serif;
+    color: #2d2d2d;
+  }
+  
+  
+  /* NAVBAR */
+  
+  .navbar{
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    box-sizing: border-box;
+    backdrop-filter: blur(10px);
+  }
+  
+  .logo{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  
+  .nav-links{
+    flex: 2;
+    display: flex;
+    gap: 60px;
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* NAVBAR BUTONLARI */
+.nav-auth {
+    flex: 1;
+    justify-content: flex-end;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-login {
+    text-decoration: none;
+    color: #2d2d2d;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.nav-register {
+    text-decoration: none;
+    color: white;
+    background-color: #6e6d66; /* Sitedeki diğer butonlarla uyumlu koyu ton */
+    padding: 8px 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-register:hover {
+    background-color: #2d2d2d;
+}
+
+/* RESPONSIVE AYARI */
+@media(max-width: 1100px){
+    .nav-links {
+        display: none; /* Mobilde menüyü gizleyebilir veya alt alta alabilirsin */
+    }
+    .navbar {
+        padding: 20px 40px;
+    }
+}
+  
+  .nav-links a{
+    text-decoration: none;
+    color: #2d2d2d;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    
+  }
+  
+  
+  /* HERO */
+  
+  .hero{
+    height: 100vh;
+  
+    background-image: url("images/yogaarkaplan.png");
+    background-size: cover;
+    background-position: center;
+  
+    position: relative;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .overlay{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.15);
+  }
+  
+  .hero-text{
+    position: relative;
+    text-align: center;
+  }
+  
+  .hero-text h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 110px;
+    font-weight: 600;
+    letter-spacing: 3px;
+  }
+  
+  .hero-text{
+    position: relative;
+    text-align: center;
+  
+    margin-top: 120px;
+  }
+  .hero-btn{
+    text-decoration: none;
+    color: #2d2d2d;
+  
+    border: 1px solid #2d2d2d;
+  
+    padding: 12px 35px;
+  
+    transition: 0.3s;
+    display: inline-block;
+    margin-top: 220px;
+    
+  }
+  
+  .hero-btn:hover{
+    background-color: #2d2d2d;
+    color: rgb(241, 198, 198);
+  }
+  
+  
+  /* PROGRAMLAR */
+  
+  .programs{
+    padding: 100px 0;
+   
+   
+   
+  }
+  .programs-container {
+    max-width: 1200px; /* Sayfa genişliğini sınırlar */
+    width: 90%; /* Küçük ekranlarda kenarlardan pay bırakır */
+    margin: 0 auto;
+    padding: 0 80px;
+    
+}
+  
+.section-title {
+    text-align:left; /* Başlığı  */
+    margin-bottom: 70px;
+    padding-left: 30px;
+}
+.section-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px; /* Puntoyu büyüttük */
+    line-height: 1;
+    font-weight: 600;
+    color: #2d2d2d;
+    text-transform: uppercase; /* Senin tarzına uygun olması için küçük harf */
+}
+
+/* KARTLARIN DÜZENİ */
+.cards {
+    display: flex;
+    justify-content:center; /* Kartları sayfanın ortasına toplar */
+    gap: 30px;
+    flex-wrap: wrap; /* Ekran daralınca alt satıra geçer */
+    width: 100%;
+}
+  
+  /* KARTLARIN KENDİSİ VE BUTON HİZALAMA */
+.card {
+    width: 280px;
+    background-color: rgba(255, 255, 255, 0.2); /* Hafif bir belirginlik için (isteğe bağlı) */
+    padding: 30px;
+    transition: 0.4s;
+    /* Butonları aynı hizaya getiren sihirli kısım: */
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+}
+.card:hover{
+  transform: translateY(-10px);
+}
+
+.card h3 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    min-height: 64px; /* Başlıklar iki satır olursa kaymasın diye */
+}
+
+.card p {
+    line-height: 26px;
+    margin-bottom: 30px;
+    color: #4a4a4a;
+    flex-grow: 1; /* Metin ne kadar kısa olursa olsun boşluğu doldurur ve butonu aşağı iter */
+}
+
+.card button {
+    align-self: flex-start; /* Butonun kart genişliğine yayılmasını engeller */
+    padding: 12px 30px;
+    border: 1px solid #777;
+    background-color:  #8f7d6d;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: auto; /* Esnek boşluğun altına yapışmasını sağlar */
+}
+
+.card button:hover {
+    background-color: #777;
+    color: white;
+}
+  
+  
+  
+  /* ALT ALAN */
+  
+  .bottom-section{
+    padding: 50px 80px 100px;
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+  }
+  
+  .bottom-image img{
+    width: 400px;
+    height: 500px;
+    object-fit: cover;
+  }
+  
+  .login-box{
+    background-color: rgba(255, 255, 255, 0.3); /* Sayfa beyazsa biraz belli olsun diye */
+    border: 1px solid #7c7c7c;
+    padding: 40px;
+    width: 400px;
+    border-radius: 4px;
+  }
+  
+  .login-box h3{
+    margin-bottom: 30px;
+    font-size: 30px;
+  }
+  
+  .login-box label{
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .login-box input::placeholder {
+    color: #999;
+    font-size: 13px;
+}
+  
+  .login-box input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 25px;
+  
+    border: 1px solid #7c7c7c;
+    background-color: transparent;
+  }
+  
+  .login-box button{
+    width: 100%;
+    padding: 14px;
+  
+    margin-bottom: 20px;
+  
+    border: none;
+  
+    background-color: #6e6d66;
+    color: white;
+  
+    cursor: pointer;
+  
+    transition: 0.3s;
+  }
+  
+  .login-box button:hover{
+    opacity: 0.8;
+  }
+  
+  .login-box p{
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  
+  
+  /* RESPONSIVE */
+  
+  @media(max-width: 900px){
+  
+    .navbar{
+      flex-direction: column;
+      gap: 20px;
+    }
+  
+    .hero-text h1{
+      font-size: 60px;
+    }
+  
+    .cards{
+      justify-content: center;
+    }
+  
+    .bottom-section{
+      flex-direction: column;
+    }
+  
+    .bottom-image img{
+      width: 100%;
+    }
+  }
+    /* ABOUT */
+
+.about-section{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+
+  padding: 120px 80px;
+}
+
+.about-image img{
+  width: 500px;
+  height: 650px;
+  object-fit: cover;
+}
+
+.about-text{
+  max-width: 500px;
+}
+
+.about-text span{
+  letter-spacing: 2px;
+  font-size: 13px;
+  color: #777;
+}
+
+.about-text h2{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 70px;
+  line-height: 0.95;
+
+  margin: 25px 0;
+}
+
+.about-text p{
+  line-height: 30px;
+  color: #4f4f4f;
+
+  margin-bottom: 35px;
+}
+
+.about-text a{
+  text-decoration: none;
+  border-bottom: 1px solid #2d2d2d;
+  color: #2d2d2d;
+  padding-bottom: 5px;
+}
+
+
+/* QUOTE */
+
+.quote-section{
+  padding: 140px 60px;
+  text-align: center;
+}
+
+.quote-section p{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 55px;
+  line-height: 1.2;
+}
+
+/* STATS SECTION */
+
+.stats-section{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 90px;
+
+  padding: 140px 80px;
+
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* soft background glow */
+.stats-section::after{
+  content: "";
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: 0;
+}
+
+/* divider line */
+.stats-section::before{
+  content: "";
+  position: absolute;
+
+  top: 50%;
+  left: 10%;
+  right: 10%;
+
+  height: 1px;
+  background-color: rgba(0,0,0,0.1);
+
+  z-index: 0;
+}
+
+/* stat box */
+.stat-box{
+  text-align: center;
+  padding: 45px 30px;
+  background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    min-width: 200px;
+ 
+
+  transition: 0.3s;
+}
+
+/* hover micro animation */
+.stat-box:hover{
+  transform: translateY(-8px);
+  background: rgba(255,255,255,0.35);
+}
+
+/* number */
+.stat-box h3{
+  animation: fadeUp 1s ease; 
+  font-size: 88px;
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1;
+}
+/*sayı artıyomus gıbı*/
+@keyframes fadeUp{
+  from{
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  to{
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* text */
+.stat-box p{
+  letter-spacing: 2px;
+  font-size: 12px;
+  color: #555;
+  margin-top: 10px;
+}
+
+
+/* FULL IMAGE */
+
+.wide-image{
+  height: 90vh;
+
+  background-image: url("images/sesterapisi.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+/* soluslastırmak ıcın*/
+.wide-image::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-color: rgba(217,208,201,0.18);
+
+}
+
+
+/* egitmenler */
+
+.instructors{
+  padding: 120px 80px;
+}
+
+.instructor-cards{
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.instructor-card{
+  width: 320px;
+}
+
+.instructor-card img{
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+
+  margin-bottom: 20px;
+  filter: brightness(85%) saturate(90%);
+  transition: 0.4s;
+}
+.instructor-card img:hover{
+  filter: brightness(100%) saturate(100%);
+}
+
+.instructor-card h3{
+  font-size: 28px;
+  margin-bottom: 10px;
+
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.instructor-card p{
+  color: #666;
+}
+  /* FLOW SECTION */
+
+.flow-section{
+  padding: 180px 70px;
+}
+
+.flow-title{
+  margin-bottom: 70px;
+}
+
+.flow-title h2{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 75px;
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+
+/* GRID */
+.flow-grid{
+  display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 300px;
+    gap: 30px;
+}
+
+/* CARD */
+.flow-card{
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+  perspective: 1000px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  will-change: transform;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.flow-card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+}
+/* YOGA */
+.flow-card:nth-child(1){
+  grid-column: span 7;
+  grid-row: span 2;
+}
+
+/* DERİNLEŞME */
+.flow-card:nth-child(2){
+  grid-column: span 5;
+  grid-row: span 1;
+}
+
+/* POZ ÇALIŞMALARI */
+.flow-card:nth-child(3){
+  grid-column: span 5;
+  grid-row: span 1;
+}
+
+/* MEDİTASYON */
+.flow-card:nth-child(4){
+  grid-column: 1 / -1;   /* full width */
+  grid-row: span 1;
+  height: 350px;
+}
+
+/* IMAGE */
+.flow-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  filter: brightness(85%);
+  transform: scale(1.05);
+  transition: transform 0.8s ease, filter 0.8s ease;
+
+}
+
+.flow-card:hover img{
+  transform: scale(1.1) translateY(-10px);
+  filter: brightness(100%);
+}
+
+/* DARK OVERLAY */
+.flow-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.45),
+      rgba(0,0,0,0.05)
+  );
+
+  z-index: 1;
+}
+
+/* TEXT */
+.flow-overlay{
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+
+  color: white;
+  z-index: 2;
+  transform: translateZ(20px);
+   transition: 0.5s ease;
+}
+
+.flow-overlay span{
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.flow-overlay h3{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  margin-top: 10px;
+  color: #f3ede6;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+/* LOGIN PAGE BACKGROUND */
+
+body.login-page{
+  background-image: url("images/yogaarkaplan.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  position: relative;
+}
+
+/* SOFT OVERLAY */
+body.login-page::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-color: rgba(255,255,255,0.25);
+}
+
+/* LOGIN BOX - GLASSMORPHISM */
+.login-box{
+  width: 400px;
+  padding: 40px;
+
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255,255,255,0.4);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-radius: 12px;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+
+  position: relative;
+}
+
+/* TITLE */
+.login-box h3{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+/* INPUTS */
+.login-box input{
+  width: 100%;
+  padding: 12px;
+
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+
+  background: transparent;
+  outline: none;
+
+  margin-bottom: 25px;
+}
+
+/* BUTTON */
+.login-box button{
+  width: 100%;
+  padding: 14px;
+
+  border: none;
+
+  background-color: #8f7d6d;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-box button:hover{
+  background-color: #6f5f52;
+}
+/* =========================
+   FINAL POLISH (GLOBAL UI FIX)
+   ========================= */
+
+/* 1) GENEL TİPOGRAFİ DÜZENİ
+   → Satır aralıklarını ve harf boşluklarını daha premium hale getirir */
+   body{
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+}
+
+/* 2) SECTION SPACING STANDARD
+   → Sayfadaki tüm bölümleri eşit ve “dizaynlı” boşluklarla ayırır */
+section{
+    margin: 0;
+}
+
+.programs,
+.flow-section,
+.instructors,
+.stats-section{
+    padding-top: 140px;
+    padding-bottom: 140px;
+}
+
+/* 3) BAŞLIK HİYERARŞİSİ
+   → Tüm başlıkları daha tutarlı ve editorial görünür yapar */
+h1, h2, h3{
+    color: #2d2d2d;
+}
+
+.section-title h2,
+.flow-title h2{
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* 4) LINK HOVER EFEKTİ
+   → Linkleri daha soft ve premium hissettirir */
+a{
+    transition: 0.3s;
+}
+
+a:hover{
+    opacity: 0.7;
+}
+
+/* 5) SMOOTH SCROLL
+   → Sayfa içi geçişleri daha akıcı hale getirir */
+html{
+    scroll-behavior: smooth;
+}
+
+/* 6) GÖRSEL GEÇİŞLERİ
+   → Hover ve animasyonlarda daha yumuşak geçiş sağlar */
+img{
+    transition: 0.4s ease;
+}

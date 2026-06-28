@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kayıt Ol - Inner Flow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .back-link{
+    text-decoration: none;
+    color: #777;
+    font-size: 12px;
+  
+    display: inline-block;
+    margin-bottom: 18px;
+  
+    transition: 0.3s;
+  }
+  
+  .back-link:hover{
+    color: #2d2d2d;
+    transform: translateX(-3px);
+  }
+  </style>
+</head>
+
+<body class="login-page">
+
+  <section class="login-box">
+
+    <a href="index.html" class="back-link">← Ana Sayfaya Dön</a>
+
+    <h3>Aramıza hoş geldin</h3>
+
+    <label>Ad Soyad</label>
+    <input type="text" placeholder="Adınız ve Soyadınız">
+
+    <label>E-posta</label>
+    <input type="email" placeholder="E-posta adresiniz">
+
+    <label>Şifre</label>
+    <input type="password" placeholder="Şifre oluştur">
+    
+    <button onclick="register()">
+        Kaydol ve Giriş Yap →
+      </button>
+
+    <p class="bottom-text">
+      Zaten hesabın var mı? <a href="login.html">Giriş Yap</a>
+    </p>
+
+  </section>
+  <!--javas kısmı-->
+  <script>
+
+    async function register(){
+    
+      console.log("REGISTER START");
+    
+      const inputs = document.querySelectorAll("input");
+    
+      const fullname = inputs[0].value;
+      const email = inputs[1].value;
+      const password = inputs[2].value;
+    
+      console.log(fullname, email, password);
+    
+      try {
+    
+        const res = await fetch("http://localhost:3000/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            fullname,
+            email,
+            password
+          })
+        });
+    
+        console.log("FETCH OK");
+    
+        const data = await res.text();
+    
+        console.log(data);
+    
+        alert(data);
+    
+        if(data === "Kayıt başarılı"){
+          window.location.href = "login.html";
+        }
+    
+      } catch(error){
+    
+        console.log("HATA:", error);
+    
+      }
+    
+    }
+    
+    </script>
+</body>
+
+</html>

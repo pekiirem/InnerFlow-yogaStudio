@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Giriş Yap - Inner Flow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!--arkaplan kısmının styleı-->
+  <style>
+    .back-link{
+      text-decoration: none;
+      color: #777;
+      font-size: 12px;
+    
+      display: inline-block;
+      margin-bottom: 18px;
+    
+      transition: 0.3s;
+    }
+    
+    .back-link:hover{
+      color: #2d2d2d;
+      transform: translateX(-3px);
+    }
+    </style>
+</head>
+
+<body class="login-page">
+
+  <section class="login-box">
+
+    <a href="index.html" class="back-link">← Ana Sayfa</a>
+
+    <h3>Yeniden hoş geldin!</h3>
+
+    <label>E-posta</label>
+    <input type="email" placeholder="E-posta adresiniz">
+
+    <label>Şifre</label>
+    <input type="password" placeholder="Şifrenizi girin">
+
+    <button onclick="login()">Giriş Yap</button>
+
+    <p class="bottom-text">
+      Hesabın yok mu? <a href="register.html">Kayıt Ol</a>
+    </p>
+
+  </section>
+<!--javas kkodu burada-->
+<script>
+
+    async function login(){
+    
+      const email = document.querySelector('input[type="email"]').value;
+      const password = document.querySelector('input[type="password"]').value;
+    
+      const res = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email,
+          password
+        })
+      });
+    
+      const data = await res.text();
+    
+      alert(data);
+    
+      if(data === "Giriş başarılı"){
+        window.location.href = "index.html";
+      }
+    
+    }
+    
+    </script>
+</body>
+
+</html>

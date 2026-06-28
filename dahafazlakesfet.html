@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Daha Fazla Keşfet - Inner Flow</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+
+      background: url("images/yogaarkaplan.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      position: relative;
+      color: #2d2d2d;
+    }
+
+    /* soft overlay (çok hafif) */
+    body::before{
+      content: "";
+      position: fixed;
+      inset: 0;
+
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* KUTU */
+    .discover-box{
+      width: 700px;
+      max-width: 90%;
+
+      padding: 40px;
+
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+
+      border-radius: 16px;
+
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+
+      position: relative;
+      z-index: 2;
+    }
+
+    .discover-box h1{
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .discover-box p{
+      font-size: 15px;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .discover-box h2{
+      font-family: 'Cormorant Garamond', serif;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .btn{
+      display: inline-block;
+      margin-top: 20px;
+
+      padding: 12px 28px;
+
+      background-color: #8f7d6d;
+      color: white;
+
+      text-decoration: none;
+
+      border-radius: 8px;
+
+      transition: 0.3s;
+    }
+
+    .btn:hover{
+      background-color: #6f5f52;
+    }
+
+    @media(max-width: 768px){
+      .discover-box{
+        padding: 25px;
+      }
+
+      .discover-box h1{
+        font-size: 34px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="discover-box">
+
+    <h1>Inner Flow</h1>
+
+    <p>
+      Yoga sadece bir hareket pratiği değil…
+      kendinle yeniden tanışma şeklidir.
+    </p>
+
+    <p>
+      Matın üzerine her çıktığında aslında bedenini değil,
+      zihnini de eğitirsin. Bazen güçlü hissedersin, bazen dengesiz…
+      ama her seferinde biraz daha fark edersin.
+    </p>
+
+    <h2>Yoga neden önemli?</h2>
+
+    <p>
+      Çünkü beden esnerken zihin de gevşer.
+      Çünkü nefes yavaşladıkça düşünceler de sakinleşir.
+    </p>
+
+    <h2>Meditasyonun etkisi</h2>
+
+    <p>
+      Meditasyon hiçbir şeyi susturmak değildir.
+      Sadece olanı izlemektir.
+      Ve bazen bu bile yeterlidir.
+    </p>
+
+    <h2>Inner Flow</h2>
+
+    <p>
+      Burada amaç mükemmel olmak değil,
+      kendine daha yakın olmaktır.
+    </p>
+
+    <a href="index.html" class="btn">Ana Sayfaya Dön</a>
+
+  </div>
+
+</body>
+
+</html>
